@@ -127,6 +127,17 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
   .show{display:grid}.how li{display:grid;grid-template-columns:clamp(70px,22vw,120px) 1fr}.how li::before{grid-row:1/3;margin:0}}
 @media (max-width:520px){form.q{grid-template-columns:1fr}header nav a:first-child{display:none}.show{column-gap:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:fixed;inset:clamp(10px,1.6svh,18px) 0 auto;margin:0 auto;width:min(calc(100% - 24px),860px);z-index:30;padding:7px 8px 7px 20px;border-radius:44px;color:var(--ink);
+  background:linear-gradient(#ffffff9e,#ffffff5c);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid #ffffffb8;box-shadow:inset 0 1px 0 #ffffffd9,0 12px 32px -14px #11283659;transition:background .5s,color .5s,border-color .5s}
+header .mark{width:122px;margin:0;transition:none}header nav{align-items:center;gap:clamp(14px,2vw,28px)}
+header nav .plain{background:none;padding:12px 6px}header nav .plain:hover{text-decoration:underline;text-underline-offset:6px}
+header nav a:last-child{background:var(--ink);color:var(--chalk);padding:12px 24px;border-radius:28px;min-height:50px;display:inline-flex;align-items:center}header nav a:last-child:hover{text-decoration:none;background:#2e4c5f}
+.dusk header,header.night{color:#f6fbff;--clay:var(--coral);background:linear-gradient(#ffffff2e,#ffffff14);border-color:#ffffff3d;box-shadow:inset 0 1px 0 #ffffff40,0 12px 32px -14px #00000080}
+.dusk header nav a:last-child,header.night nav a:last-child{background:#f6fbff;color:var(--ink)}
+#first .talk{padding-top:clamp(108px,15.5svh,160px)}#evening .talk{padding-top:clamp(108px,14svh,150px)}
+@media (max-aspect-ratio:102/100){.ch .talk,#names .talk,#occasions .talk,#stationery .talk,#evening .talk{padding-top:98px}#first .talk{padding-top:clamp(106px,15svh,150px)}}
+@media (max-width:520px){header{padding:6px 6px 6px 16px}header .mark{width:112px}header nav a:last-child{padding:10px 22px;min-height:46px}}
+@media (min-aspect-ratio:102/100) and (max-height:480px){header{padding:4px 5px 4px 16px;top:6px}header .mark{width:92px}header nav a:last-child{min-height:44px;padding:8px 20px}#first .talk{padding-top:62px}#names .talk,#occasions .talk,#stationery .talk{padding-top:52px}}
 </style>
 </head>
 <body>
@@ -202,7 +213,7 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
 </main>
 <script src="assets/names.js?v=1d31302f"></script>
 <script src="assets/three.min.js?v=ac4679b1"></script>
-<script src="assets/scene.js?v=65f060bf"></script>
+<script src="assets/scene.js?v=7201ae3b"></script>
 <script>
 // Sanjhé's WhatsApp number: country code then number, digits only, e.g. 91XXXXXXXXXX
 const WHATSAPP = '919654907678';
@@ -219,6 +230,7 @@ const read = (first) => {
     const q = Math.max(0, Math.min(1, 1 - (b.top + h * .06) / (h * .8))); if (i && q > 0) v = i - 1 + q;
     const inn = i ? Math.min(1, Math.max(0, 1 - b.top / (h * .42))) : 1, out = Math.min(1, Math.max(0, (-b.top - over * .52) / (over * .44))), last = i === chs.length - 1;
     t.style.opacity = inn * (last ? 1 : 1 - out); if (!i) t.style.transform = `translateY(${Math.max(0, -b.top) * -.12}px)`; t.style.visibility = inn * (1 - (last ? 0 : out)) < .02 ? 'hidden' : 'visible'; });
+  document.querySelector('header').classList.toggle('night', document.querySelector('.ask').getBoundingClientRect().top < 50);
   if (S) { first === true ? S.jump(v) : S.go(v); S.run(J.getBoundingClientRect().bottom > 0); }
 };
 addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); read(true);

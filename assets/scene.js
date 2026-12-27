@@ -236,7 +236,7 @@ window.SCENE = (canvas, opts) => {
 
   // ---- where the camera is in each chapter ----
   //          yaw   pitch  dist  look  pop  night cards ox    oy    | on a tall screen: dist, oy
-  const K = [[-.36, .20, 19.6, 1.0, 1, .10, 0, 0, .283, 22.0, .222], [.0, .80, 14.6, .25, 1, 0, 0, .235, .0, 25.5, .262], [.34, .27, 16.4, 1.15, 1, .42, 0, .235, .02, 21.5, .20], [.0, .10, 18.8, 1.35, 1, 1, 0, 0, .25, 21.0, .215], [.0, .55, 18.6, .95, 0, .06, 1, -.225, .0, 27.5, .245]];
+  const K = [[-.36, .20, 19.6, 1.0, 1, .10, 0, 0, .305, 22.0, .222], [.0, .80, 16.6, .25, 1, 0, 0, .235, .055, 25.5, .262], [.34, .27, 16.4, 1.15, 1, .42, 0, .235, .02, 21.5, .20], [.0, .10, 18.8, 1.35, 1, 1, 0, 0, .25, 21.0, .215], [.0, .55, 20.4, .95, 0, .06, 1, -.225, .055, 27.5, .245]];
   const day = { top: [226, 240, 250], bot: [248, 237, 232] }, dusk = { top: [179, 213, 236], bot: [252, 220, 204] }, dark = { top: [3, 33, 49], bot: [40, 87, 116] };
   let vw = 1, vh = 1, full = 1, mx = 0, my = 0, tx = 0, ty = 0, spin = 0, sv = 0, drag = null, pos = 0, target = 0, last = 0, clock = 0, on = true, born = 0, handy = Math.min(innerWidth, innerHeight) < 600, top_ = Math.min(devicePixelRatio || 1, handy ? 2.25 : 1.75), low = Math.min(top_, handy ? 1.5 : 1), settled = false, before = 0, qual = top_, shT = 0, lastSpin = 0, moving = 1, slow = 0, seen = 0, ctx = true;
   const size = () => { vw = canvas.clientWidth || innerWidth; full = canvas.clientHeight || innerHeight; vh = Math.min(full, opts.height ? opts.height() : full); gl.setPixelRatio(qual); gl.setSize(vw, full, false); cam.aspect = vw / vh; fit(); };
