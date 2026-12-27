@@ -12,7 +12,7 @@ window.SCENE = (canvas, opts) => {
 
   // ---- light ----
   const hemi = new T.HemisphereLight(0xffffff, 0xd9c4e6, .62), sun = new T.DirectionalLight(0xffeedd, .74), rim = new T.DirectionalLight(0xff9d86, .22);
-  sun.position.set(-5.5, 11, 6.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.blurSamples = 16; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+  sun.position.set(-5.5, 11, 6.5); sun.castShadow = true; sun.shadow.autoUpdate = false; if (Math.min(innerWidth, innerHeight) < 600) { sun.shadow.mapSize.set(1024, 1024); } else sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = Math.min(innerWidth, innerHeight) < 600 ? 4 : 7; sun.shadow.blurSamples = Math.min(innerWidth, innerHeight) < 600 ? 8 : 16; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 32 }); rim.position.set(7, 4, -6);
   const glow = new T.PointLight(0xffb866, 0, 9, 1.6); glow.position.set(0, 1.5, .4);
   // after dark, light spills out of the pop-up and across the phone
@@ -191,7 +191,6 @@ window.SCENE = (canvas, opts) => {
   lan(5.0, 3.0, -1.9, .66, C.coral); lan(-5.0, 3.3, -2.2, .6, C.gold); lan(6.6, 1.7, -3, .48, C.gold); lan(-6.7, 1.9, -3, .46, C.coral);
   const sg = cut(star(.3), .07); for (const [x, y, z, s] of [[2.75, 1.5, .9, .5], [2.35, 3.1, -1.2, .34], [-2.5, .5, 1.9, .34]]) { const g = mesh(sg, metal); g.scale.setScalar(s); g.position.set(x, y, z); g.castShadow = false; air.add(g); float.push({ g, y, x, p: Math.random() * 7, s: .25 + Math.random() * .4 }); }
   const dots = new T.Points(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(Array.from({ length: 780 }, (_, i) => i % 3 === 0 ? (Math.random() - .5) * 46 : i % 3 === 1 ? -3 + Math.random() * 22 : -14 - Math.random() * 10), 3)), new T.PointsMaterial({ color: 0xfff0d6, size: .085, transparent: true, opacity: 0, depthWrite: false })); sc.add(dots);
-  const floor = new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-PI / 2), new T.ShadowMaterial({ color: 0x51356b, opacity: .16 })); floor.position.y = -1.55; floor.receiveShadow = true; sc.add(floor);
 
   // ---- confetti when the occasion changes ----
   const CN = 150, conf = new T.InstancedMesh(new T.PlaneGeometry(.12, .17), new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .8 }), CN), cp = [], qo = new T.Object3D; { const c = new T.Color; for (let i = 0; i < CN; i++) { cp.push({ t: 9 }); conf.setColorAt(i, c.setHex([C.coral, C.gold, C.violet, C.lilac, C.lilac, C.rose][i % 6]).convertSRGBToLinear()); } } conf.frustumCulled = false; conf.visible = false; rig.add(conf);
@@ -239,29 +238,36 @@ window.SCENE = (canvas, opts) => {
   //          yaw   pitch  dist  look  pop  night cards ox    oy    | on a tall screen: dist, oy
   const K = [[-.36, .20, 19.6, 1.0, 1, .10, 0, 0, .283, 22.0, .222], [.0, .80, 14.6, .25, 1, 0, 0, .235, .0, 25.5, .262], [.34, .27, 16.4, 1.15, 1, .42, 0, .235, .02, 21.5, .20], [.0, .10, 18.8, 1.35, 1, 1, 0, 0, .25, 21.0, .215], [.0, .55, 18.6, .95, 0, .06, 1, -.225, .0, 27.5, .245]];
   const day = { top: [240, 235, 250], bot: [247, 236, 238] }, dusk = { top: [213, 200, 236], bot: [249, 218, 207] }, dark = { top: [33, 24, 50], bot: [94, 70, 112] };
-  let vw = 1, vh = 1, mx = 0, my = 0, tx = 0, ty = 0, spin = 0, sv = 0, drag = null, pos = 0, target = 0, last = 0, clock = 0, on = true, born = 0, qual = Math.min(devicePixelRatio || 1, 1.75), slow = 0, seen = 0, ctx = true;
-  const size = () => { vw = canvas.clientWidth || innerWidth; vh = canvas.clientHeight || innerHeight; gl.setPixelRatio(qual); gl.setSize(vw, vh, false); cam.aspect = vw / vh; };
+  let vw = 1, vh = 1, full = 1, mx = 0, my = 0, tx = 0, ty = 0, spin = 0, sv = 0, drag = null, pos = 0, target = 0, last = 0, clock = 0, on = true, born = 0, handy = Math.min(innerWidth, innerHeight) < 600, top_ = Math.min(devicePixelRatio || 1, handy ? 2.25 : 1.75), low = Math.min(top_, handy ? 1.5 : 1), settled = false, before = 0, qual = top_, shT = 0, lastSpin = 0, moving = 1, slow = 0, seen = 0, ctx = true;
+  const size = () => { vw = canvas.clientWidth || innerWidth; full = canvas.clientHeight || innerHeight; vh = Math.min(full, opts.height ? opts.height() : full); gl.setPixelRatio(qual); gl.setSize(vw, full, false); cam.aspect = vw / vh; fit(); };
   const v3 = new T.Vector3;
+  // on a tall screen, measure the words in each chapter and seat the scene in the space that is left
+  const eye = (c, yaw, pit, D, look) => { v3.set(0, look, -.3); c.position.set(Math.sin(yaw) * Math.cos(pit) * D, look + Math.sin(pit) * D, -.3 + Math.cos(yaw) * Math.cos(pit) * D); c.lookAt(v3); };
+  const fit = () => { if (vw > vh * 1.02) return; const c = new T.PerspectiveCamera(28, vw / vh, 1, 90), q = new T.Vector3, ring = Array.from({ length: 13 }, (_, i) => [2.9 * Math.cos(PI * i / 12), 1.7 + 2.9 * Math.sin(PI * i / 12), -3]);
+    K.forEach((k, i) => { const cards = i === 4, pts = cards ? [[-1, 4.05, -2.5], [1.3, 3.9, -2.4], [-2.5, 3.2, -1.5], [2.5, 3.6, -1.8], [-2.62, .7, 3.2], [2.62, .7, 3.3], [-1.8, 0, 3.4], [1.8, 0, 3.4]] : [...ring, [0, 4.55, -2.62], [-1.75, 0, 3.4], [1.75, 0, 3.4]], T0 = (opts.clear ? opts.clear(i) : vh * .35) + 14, side = vw * (i === 0 || i === 2 ? .535 : .5);
+      let D = 15, off = 0; for (; D < 40; D += .4) { eye(c, k[0], k[1], D, k[3]); c.updateMatrixWorld(); c.updateProjectionMatrix(); let top = 1e9, wide = 0; for (const p of pts) { q.set(...p).project(c); top = Math.min(top, (.5 - q.y / 2) * vh); wide = Math.max(wide, Math.abs(q.x) * vw / 2); } off = T0 - top; q.set(0, 0, 3.05).project(c); if (wide <= side && (.5 - q.y / 2) * vh + off <= vh - 12) break; }
+      // when there is room to spare, sit in the middle of it rather than hugging the words
+      q.set(0, -.3, 3.4).project(c); const spare = vh - ((.5 - q.y / 2) * vh + off) - 16; k[9] = D; k[10] = (off + clamp(spare * .45, 0, vh * .1)) / vh; }); };
   const frame = now => {
     requestAnimationFrame(frame); if (!on) { last = now; return; } const raw = (now - last) / 1000, dt = Math.min(.05, raw || .016); last = now; clock += dt;
-    if (clock > 3 && raw < .3) { slow += raw; if (++seen === 50) { if (slow / 50 > .028 && qual > .85) { qual -= .25; size(); } slow = seen = 0; } }
+    if (clock > 4 && raw < .3 && !settled) { slow += raw; if (++seen === 60) { const avg = slow / 60; slow = seen = 0; if (before && avg > before * .88) { qual = Math.min(top_, qual + .25); settled = true; size(); } else if (avg > .040 && qual > low) { before = avg; qual = Math.max(low, qual - .25); size(); } else before = 0; } }
     pos += (target - pos) * (calm ? 1 : 1 - Math.exp(-dt * 5)); const i = Math.min(K.length - 2, Math.floor(pos)), u = soft(pos - i), a = K[i], b = K[i + 1], P = a.map((v, n) => mix(v, b[n], u)), wide = vw > vh * 1.02;
     mx += (tx - mx) * .05; my += (ty - my) * .05; if (!drag) { spin += sv; sv *= .94; spin += (0 - spin) * (1 - Math.exp(-dt * .7)); }
     const n = P[5], L = (p, q, t) => p.map((v, k) => Math.round(mix(v, q[k], t))), mid = n < .5 ? [L(day.top, dusk.top, n * 2), L(day.bot, dusk.bot, n * 2)] : [L(dusk.top, dark.top, n * 2 - 1), L(dusk.bot, dark.bot, n * 2 - 1)];
     opts.sky && opts.sky(mid[0], mid[1], n);
-    hemi.intensity = mix(.50, .33, n); sun.intensity = mix(.66, .12, n); spill.intensity = 2.6 * soft((n - .25) / .75) * P[4]; spill.shadow.autoUpdate = n > .2; { const q = SPILL[shown] || SPILL.wedding; spill.position.set(0, q[0], q[1]); } hemi.color.setRGB(1, mix(1, .86, n), 1); rim.intensity = mix(.24, .5, n); glow.intensity = n * (shown === 'company' ? .5 : 1.05) * (1 + (calm ? 0 : .05 * Math.sin(clock * 7) + .04 * Math.sin(clock * 11.3))); dots.material.opacity = clamp((n - .45) * 2); floor.material.opacity = .11 * (1 - soft(n * 2.6)) * (1 - soft(P[6] * 3));
+    hemi.intensity = mix(.50, .33, n); sun.intensity = mix(.66, .12, n); spill.intensity = 2.6 * soft((n - .25) / .75) * P[4];  { const q = SPILL[shown] || SPILL.wedding; spill.position.set(0, q[0], q[1]); } hemi.color.setRGB(1, mix(1, .86, n), 1); rim.intensity = mix(.24, .5, n); glow.intensity = n * (shown === 'company' ? .5 : 1.05) * (1 + (calm ? 0 : .05 * Math.sin(clock * 7) + .04 * Math.sin(clock * 11.3))); dots.material.opacity = clamp((n - .45) * 2); 
     for (const [m, d, k] of lit) m.emissiveIntensity = mix(d, k, soft(n * 1.15));
     worlds.company.beam.opacity = .02 + .035 * n;
     // pop-ups: the old one folds away before the new one stands up
     if (shown !== kind) { const o = shown && worlds[shown]; if (!o || o.k <= .02) { shown = kind; screen(); burstWait = .35; } }
     if (burstWait > 0 && (burstWait -= dt) <= 0 && clock > 4) burst();
-    for (const k in worlds) { const w = worlds[k], want = k === shown && shown === kind ? P[4] * (clock > .5 ? 1 : 0) : 0, sp = want > w.k ? .72 : 1.9; w.k = calm ? want : w.k + clamp(want - w.k, -dt * sp, dt * sp); w.g.visible = w.k > .004; if (!w.g.visible) continue;
+    for (const k in worlds) { const w = worlds[k], want = k === shown && shown === kind ? P[4] * (clock > .5 ? 1 : 0) : 0, sp = want > w.k ? .72 : 1.9; if (w.k !== want) moving = .3; w.k = calm ? want : w.k + clamp(want - w.k, -dt * sp, dt * sp); w.g.visible = w.k > .004; if (!w.g.visible) continue;
       for (const p of w.parts) { const q = clamp((w.k - p.delay * .8) / .56), e = want ? spring(q) : soft(q); p.h.visible = q > .003; if (p.kind === 'fold') { p.h.rotation.x = (1 - e) * PI * .497; p.h.position.y = (1 - clamp(e)) * .06; } else { p.h.scale.set(mix(.75, 1, clamp(e)), Math.max(.001, e), mix(.75, 1, clamp(e))); } } }
     const T0 = calm ? 0 : clock, W0 = worlds[shown], up = W0 ? W0.k : 0;
     if (up > .3) for (const [o, f, q, r0] of alive) { if (r0) o.rotation.copy(r0); if (!calm) f(o, T0, q); }
     under.material.opacity = up; below.material.opacity = mix(.42, .55, n);
     for (const [m, k, q] of halos) m.opacity = k * soft((n - .2) / .7) * (calm ? 1 : .86 + .14 * Math.sin(clock * 6.3 + q) * Math.sin(clock * 2.7 + q * 2));
-    for (const [i, d] of doves.entries()) { const show = (1 - P[6]) * soft((clock - 2.2 - i * .3) / 1.2), a = calm ? d.p : clock * d.s + d.p, R = wide ? d.r : d.r * .72, fl = calm ? .3 : Math.sin(clock * 7.5 + d.p * 3) * .55 * (Math.sin(clock * .7 + d.p) > -.35 ? 1 : .12) + .22; d.g.visible = show > .02 && (wide || i < 3); d.g.position.set(Math.cos(a) * R, d.h + Math.sin(a * 2 + d.p) * .32, -1.2 + Math.sin(a) * R * .62); d.g.rotation.set(0, Math.atan2(-Math.sin(a) * R, Math.cos(a) * R * .62), 0); d.g.rotateZ(-.28); d.g.scale.setScalar((.78 - i * .07) * show); d.L.rotation.z = -fl; d.R.rotation.z = fl; }
+    for (const [i, d] of doves.entries()) { const show = (1 - P[6]) * soft((clock - 2.2 - i * .3) / 1.2), a = calm ? d.p : clock * d.s + d.p, R = wide ? d.r : d.r * .72, fl = calm ? .3 : Math.sin(clock * 7.5 + d.p * 3) * .55 * (Math.sin(clock * .7 + d.p) > -.35 ? 1 : .12) + .22; d.g.visible = show > .02 && (wide || i < 2); d.g.position.set(Math.cos(a) * R, d.h * (wide ? 1 : 1.12) + Math.sin(a * 2 + d.p) * .32, -1.2 + Math.sin(a) * R * .62); d.g.rotation.set(0, Math.atan2(-Math.sin(a) * R, Math.cos(a) * R * .62), 0); d.g.rotateZ(-.28); d.g.scale.setScalar((.78 - i * .07) * show * (wide ? 1 : .7)); d.L.rotation.z = -fl; d.R.rotation.z = fl; }
     { const vis = shown === 'wedding' && !calm ? up * (1 - P[6]) : 0; drift.visible = vis > .05; if (drift.visible) { dp.forEach((d, k) => { const t = (d[1] + clock * (.022 + d[2] * .02)) % 1; dq.position.set((d[0] - .5) * 7 + Math.sin(clock * .5 + d[3]) * .5, 4.6 - t * 5.6, -2.6 + d[2] * 5); dq.rotation.set(clock * .7 + d[3], clock * .5 + d[3] * 2, d[3]); dq.scale.setScalar(.15 * vis * Math.min(1, t * 8, (1 - t) * 6)); dq.updateMatrix(); drift.setMatrixAt(k, dq.matrix); }); drift.instanceMatrix.needsUpdate = true; } }
     // stationery flies out of the screen
     const cq = P[6]; suite.visible = cq > .01; if (suite.visible) for (const [j, p] of pieces.entries()) { const e = soft((cq - p.delay * .9) / .62), k = wide ? 1 : .72, hop = Math.sin(PI * e) * 1.1, bob = calm ? 0 : Math.sin(clock * .8 + j * 1.7) * .07 * e; p.g.position.set(p.to[0] * e * k, mix(.05, p.to[1] * (wide ? 1 : .86), e) + hop + bob, mix(.6, p.to[2] * (wide ? 1 : p.to[2] > 0 ? 1.1 : .95), e)); p.g.rotation.set(mix(-PI / 2, p.rot[0], e), p.rot[1] * e + (calm ? 0 : Math.sin(clock * .6 + j) * .05 * e), p.rot[2] * e); p.g.scale.setScalar(Math.max(.001, (wide ? 1 : .8) * soft(e * 1.6))); p.g.visible = e > .005; }
@@ -269,9 +275,11 @@ window.SCENE = (canvas, opts) => {
     if (conf.visible) { let any = false; cp.forEach((p, k) => { p.t += dt; if (p.t < 4) { any = true; p.vy -= 7.5 * dt; const dr = Math.exp(-dt * 1.6); p.vx *= dr; p.vz *= dr; p.vy = Math.max(p.vy, -1.5); p.x += (p.vx + Math.sin(p.t * 4 + p.r) * .4) * dt; p.y += p.vy * dt; p.z += p.vz * dt; qo.position.set(p.x, p.y, p.z); qo.rotation.set(p.r + p.t * p.s, p.t * p.s * .7, p.r); qo.scale.setScalar(clamp(4 - p.t)); } else qo.scale.setScalar(0); qo.updateMatrix(); conf.setMatrixAt(k, qo.matrix); }); conf.instanceMatrix.needsUpdate = true; conf.visible = any; }
     rig.position.y = calm ? 0 : Math.sin(clock * .9) * .07; rig.rotation.y = spin; rig.rotation.z = calm ? 0 : Math.sin(clock * .6) * .012;
     // camera: beside the words on a wide screen, below them on a tall one
-    const intro = calm ? 0 : Math.exp(-clock * 1.5), yaw = P[0] + mx * .2 - intro * .7, pit = clamp(P[1] + my * .07, .06, 1.3), D = (wide ? P[2] * Math.max(1, 1.62 / cam.aspect) : P[9] * Math.max(.8, .5 / cam.aspect)) * (1 + intro * .35);
-    v3.set(0, P[3], -.3); cam.position.set(Math.sin(yaw) * Math.cos(pit) * D, P[3] + Math.sin(pit) * D, -.3 + Math.cos(yaw) * Math.cos(pit) * D); cam.lookAt(v3);
-    wide ? cam.setViewOffset(vw, vh, -vw * P[7], -vh * P[8], vw, vh) : cam.setViewOffset(vw, vh, 0, -vh * P[10], vw, vh);
+    const intro = calm ? 0 : Math.exp(-clock * 1.5), yaw = P[0] + mx * .2 - intro * .7, pit = clamp(P[1] + my * .07, .06, 1.3), D = (wide ? P[2] * Math.max(1, 1.62 / cam.aspect) : P[9]) * (1 + intro * .35);
+    eye(cam, yaw, pit, D, P[3]);
+    wide ? cam.setViewOffset(vw, vh, -vw * P[7], -vh * P[8], vw, full) : cam.setViewOffset(vw, vh, 0, -vh * P[10], vw, full);
+    shT++; const busy = moving > 0 || Math.abs(spin - lastSpin) > .0006 || (P[6] > .01 && P[6] < .99); lastSpin = spin; moving -= dt;
+    if (busy ? shT % (handy ? 2 : 1) === 0 : shT % (handy ? 5 : 2) === 0) { sun.shadow.needsUpdate = true; if (n > .2) spill.shadow.needsUpdate = true; }
     gl.render(sc, cam);
   };
   let burstWait = 0;
@@ -280,5 +288,5 @@ window.SCENE = (canvas, opts) => {
   opts.grab.addEventListener('pointerdown', e => { if (!e.target.closest('a,button,input,label,.talk')) drag = e.clientX || 1; }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => drag = null);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ctx = on = false; opts.lost && opts.lost(); });
   requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
-  return { go: v => target = clamp(v, 0, K.length - 1.0001), jump: v => { target = pos = clamp(v, 0, K.length - 1.0001); }, kind: k => kind = k, repaint, run: v => { on = v && ctx; } };
+  return { go: v => target = clamp(v, 0, K.length - 1.0001), jump: v => { target = pos = clamp(v, 0, K.length - 1.0001); }, kind: k => kind = k, fit, repaint, run: v => { on = v && ctx; } };
 };

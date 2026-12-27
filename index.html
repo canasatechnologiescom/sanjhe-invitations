@@ -37,7 +37,7 @@ h1,h2,h3{font-family:var(--display);font-weight:320;letter-spacing:-.034em;line-
 #journey.dusk{color:#fbf4ff;--quiet:#d9cce6;--hair:#ffffff3a}
 #sky,#world{position:fixed;left:0;right:0;top:0}
 #sky{height:100vh;height:100lvh;background:linear-gradient(#f0ebfa,#f7ecee);z-index:0}
-#world{width:100%;height:100vh;height:100svh;z-index:3;pointer-events:none}
+#world{width:100%;height:100vh;height:100lvh;z-index:3;pointer-events:none}
 #sky img{position:absolute;left:0;right:0;bottom:0;margin:auto;height:70svh;width:100%;object-fit:contain;display:none}.no3d #sky img{display:block}.no3d #world{display:none}
 header{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px var(--edge) 0}
 .mark{display:block;height:auto}header .mark{margin-left:-6px;width:clamp(158px,14vw,226px);--acc:var(--clay)}header nav{display:flex;gap:clamp(20px,2.8vw,44px)}
@@ -59,7 +59,7 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:cent
 .line label{display:inline}
 .line input{font:inherit;letter-spacing:inherit;color:var(--clay);width:5.1em;max-width:100%;min-height:1.2em;padding:0 .04em;border:0;border-bottom:1.5px solid var(--hair);border-radius:0;background:none;line-height:1.12;transition:border-color .25s;border-color:#2b1f3666}
 .line input:hover{border-color:var(--ink)}.line input:focus{outline:0;border-bottom:2px solid var(--clay)}.line input::placeholder{color:#b98f8a;opacity:1}
-.line input[type=date]{font-size:.62em;width:auto;letter-spacing:-.015em;min-height:48px;vertical-align:baseline}
+.line input::-webkit-date-and-time-value{text-align:left;margin:0}.line input[type=date]{-webkit-appearance:none;appearance:none;padding:0;font-size:.62em;width:auto;letter-spacing:-.015em;min-height:48px;vertical-align:baseline}
 /* the occasions are the headline */
 #occasions .talk{width:47%}
 .kind{border:0;padding:0;display:grid;justify-items:start}
@@ -108,8 +108,8 @@ footer{background:var(--plum);color:#d8cbe4;padding:0 var(--edge) 34px}
 footer .mark{width:100%;color:#fbf5ff;--acc:var(--coral)}footer p{border-top:1px solid #ffffff2e;margin-top:clamp(30px,4vw,60px);padding-top:22px;font-size:16px}
 
 @media (max-aspect-ratio:102/100){
-  .ch .talk,#names .talk,#occasions .talk,#stationery .talk{width:auto;margin:0 var(--edge);justify-content:flex-start;padding-top:clamp(74px,11svh,120px);gap:clamp(10px,1.8svh,20px)}
-  #first .talk{padding-top:clamp(92px,13.5svh,150px)}
+  .ch .talk,#names .talk,#occasions .talk,#stationery .talk{width:auto;margin:0 var(--edge);justify-content:flex-start;padding-top:clamp(34px,6svh,84px);gap:clamp(9px,1.6svh,18px)}
+  #first .talk{padding-top:clamp(112px,16svh,160px)}#stationery p span{display:none}#sky img{width:230%;left:-65%;right:auto;height:auto;bottom:9svh}#evening .talk{padding-top:clamp(34px,6svh,84px)}
   #first h1{font-size:clamp(44px,min(15.4vw,9.6svh),120px);line-height:.92}
   #first .foot{position:static;flex-direction:column;align-items:center;gap:0}#first .foot p{display:none}
   .talk h2{font-size:clamp(36px,min(10.6vw,6.4svh),84px)}.talk p{font-size:17px;line-height:1.5}
@@ -117,6 +117,7 @@ footer .mark{width:100%;color:#fbf5ff;--acc:var(--coral)}footer p{border-top:1px
   .kind span{font-size:clamp(33px,min(10.2vw,5.6svh),74px);line-height:1.14}.kind legend{margin-bottom:4px}
   .kind :checked+span{transform:translateX(.6em)}.kind span::before{left:-.62em;width:.32em;height:.32em;top:.42em}
 }
+@media (min-aspect-ratio:102/100) and (max-height:480px){#first .foot p{display:none}#first .foot{justify-content:flex-end}header .mark{width:112px}#first .talk{padding-top:46px}}
 @media (max-width:860px){.ask,.how ol{grid-template-columns:1fr}.show .t,.show .s{grid-column:1/-1}.show .t{padding-bottom:22px}
   .show{display:grid}.how li{display:grid;grid-template-columns:clamp(70px,22vw,120px) 1fr}.how li::before{grid-row:1/3;margin:0}}
 @media (max-width:520px){form.q{grid-template-columns:1fr}header nav a:first-child{display:none}.show{column-gap:10px}}
@@ -156,7 +157,7 @@ footer .mark{width:100%;color:#fbf5ff;--acc:var(--coral)}footer p{border-top:1px
 
 <section class="ch" id="stationery"><div class="talk">
   <h2>And the paper to match</h2>
-  <p>Welcome signage, placards, hamper and luggage tags, key card holders, itineraries, welcome cards and thank-you cards, all designed alongside your invitation.</p>
+  <p>Welcome signage, placards, hamper and luggage tags, key card holders, itineraries, welcome cards and thank-you cards<span>, all designed alongside your invitation</span>.</p>
   <a class="button" href="#enquire">Ask about stationery</a>
 </div></section>
 </div>
@@ -188,21 +189,21 @@ footer .mark{width:100%;color:#fbf5ff;--acc:var(--coral)}footer p{border-top:1px
 <footer><svg class="mark" viewBox="0 0 1012 468" role="img" aria-label="Sanjhé Invitations"><use href="#mark"/></svg><p>Part of <a href="https://sanjhe.com">Sanjhé</a></p></footer>
 </div>
 </main>
-<script src="assets/names.js"></script>
-<script src="assets/three.min.js"></script>
-<script src="assets/scene.js"></script>
+<script src="assets/names.js?v=1d31302f"></script>
+<script src="assets/three.min.js?v=ac4679b1"></script>
+<script src="assets/scene.js?v=5186ff62"></script>
 <script>
 // Sanjhé's WhatsApp number: country code then number, digits only, e.g. 91XXXXXXXXXX
 const WHATSAPP = '';
 {
 const $ = i => document.getElementById(i), Y = YOU.day, J = $('journey'), sky = $('sky'), chs = [...document.querySelectorAll('.ch')];
 let S = null, was = '';
-try { S = SCENE($('world'), { grab: J, sky: (a, b, n) => { const g = `linear-gradient(rgb(${a}),rgb(${b}))`; if (g !== was) { sky.style.background = was = g; J.classList.toggle('dusk', n > .52); } }, lost: () => document.documentElement.classList.add('no3d') }); }
+try { S = SCENE($('world'), { grab: J, height: () => chs[0].firstElementChild.offsetHeight, clear: i => Math.max(...[...chs[i].firstElementChild.children].filter(e => !e.classList.contains('vh')).map(e => e.offsetTop + e.offsetHeight)), sky: (a, b, n) => { const g = `linear-gradient(rgb(${a}),rgb(${b}))`; if (g !== was) { sky.style.background = was = g; J.classList.toggle('dusk', n > .52); } }, lost: () => document.documentElement.classList.add('no3d') }); }
 catch (e) { document.documentElement.classList.add('no3d'); }
 
 // scrolling moves the camera from one chapter to the next
 const read = (first) => {
-  const h = innerHeight; let v = 0;
+  const h = chs[0].firstElementChild.offsetHeight; let v = 0;
   chs.forEach((c, i) => { const b = c.getBoundingClientRect(), t = c.firstElementChild, over = b.height - h;
     const q = Math.max(0, Math.min(1, 1 - (b.top + h * .06) / (h * .8))); if (i && q > 0) v = i - 1 + q;
     const inn = i ? Math.min(1, Math.max(0, 1 - b.top / (h * .42))) : 1, out = Math.min(1, Math.max(0, (-b.top - over * .52) / (over * .44))), last = i === chs.length - 1;
@@ -216,8 +217,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 const na = $('na'), nb = $('nb'), nd = $('nd'); na.placeholder = Y.a; nb.placeholder = Y.b; nd.value = Y.iso; let later;
 const show = () => { $('full').href = 'sample/' + (Y.own ? YOU.link() : ''); $('full').textContent = Y.own ? 'Open it with your names' : 'Open the wedding sample'; $('showp').textContent = 'Break the seal, walk through five celebrations and add them to your calendar. ' + (Y.own ? `We’ve put ${Y.a} & ${Y.b} on it.` : 'The couple is made up.'); clearTimeout(later); later = setTimeout(() => S && S.repaint(), 60); };
 const cx = document.createElement('canvas').getContext('2d'), fit = () => [na, nb].forEach(e => { const c = getComputedStyle(e); cx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; e.style.width = Math.max(1.6 * parseFloat(c.fontSize), cx.measureText(e.value || e.placeholder).width * 1.0 + parseFloat(c.fontSize) * .22) + 'px'; });
-addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit); fit();
-const edit = () => { fit(); Y.a = YOU.tidy(na.value) || 'Aanya'; Y.b = YOU.tidy(nb.value) || 'Kabir'; if (YOU.good(nd.value)) Y.iso = nd.value; Y.own = !!(na.value.trim() || nb.value.trim()); show(); };
+addEventListener('resize', fit); document.fonts && document.fonts.ready.then(() => { fit(); S && S.fit(); }); fit();
+const edit = () => { fit(); S && S.fit(); Y.a = YOU.tidy(na.value) || 'Aanya'; Y.b = YOU.tidy(nb.value) || 'Kabir'; if (YOU.good(nd.value)) Y.iso = nd.value; Y.own = !!(na.value.trim() || nb.value.trim()); show(); };
 na.oninput = nb.oninput = edit; setTimeout(() => show()); nd.onchange = () => { edit(); if (YOU.good(nd.value)) $('date').value = nd.value; };
 for (const e of [na, nb]) e.onkeydown = k => { if (k.key === 'Enter') e === na ? nb.focus({ preventScroll: true }) : e.blur(); };
 const kinds = { wedding: 'Wedding', birthday: 'Birthday', home: 'House-warming', company: 'Company event' };
