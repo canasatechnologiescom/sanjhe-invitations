@@ -5,8 +5,8 @@ RedirectMatch 404 /\.git
 Options -Indexes
 
 # AI assistants that ask for Markdown get a plain-text copy of the home page
-AddType "text/markdown; charset=utf-8" .md
-AddType "text/plain; charset=utf-8" .txt
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
@@ -18,7 +18,11 @@ SetEnvIf Request_URI "^/(index\.html|index\.md)?$" SANJHE_HOME
 Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"" env=SANJHE_HOME
 Header merge Vary Accept env=SANJHE_HOME
 </IfModule>
+<FilesMatch "\.txt$">
+Header set Content-Type "text/plain; charset=utf-8"
+</FilesMatch>
 <FilesMatch "^index\.md$">
+Header set Content-Type "text/markdown; charset=utf-8"
 Header set Cache-Control "private, no-store"
 Header add Link "<https://invitations.sanjhe.com/>; rel=\"canonical\""
 </FilesMatch>
