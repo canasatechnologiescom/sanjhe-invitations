@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sanjhé Invitations: animated invitations for weddings and events</title>
-<meta name="description" content="Invitations that open like a pop-up book on your guests’ phones, for weddings, birthdays, house-warmings and company events. Type your names and see yours.">
+<meta name="description" content="Invitations that open like a pop-up book on your guests’ phones, for weddings, birthdays, house-warmings and corporate events. Type your names and see yours.">
 <link rel="canonical" href="https://invitations.sanjhe.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://invitations.sanjhe.com/">
@@ -152,7 +152,7 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
   <h2 class="vh">Choose an occasion</h2>
   <fieldset class="kind"><legend>What are you hosting?</legend>
     <label><input type="radio" name="occ" value="wedding" checked><span>Wedding</span></label><label><input type="radio" name="occ" value="birthday"><span>Birthday</span></label>
-    <label><input type="radio" name="occ" value="home"><span>House-warming</span></label><label><input type="radio" name="occ" value="company"><span>Company event</span></label></fieldset>
+    <label><input type="radio" name="occ" value="home"><span>House-warming</span></label><label><input type="radio" name="occ" value="company"><span>Corporate event</span></label></fieldset>
 </div></section>
 
 <section class="ch" id="evening"><div class="talk">
@@ -189,7 +189,7 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
   <div><h2 id="t-ask">Tell us what you’re celebrating</h2><p class="lead">Fill this in and it opens WhatsApp with your message ready to send. We’ll reply there.</p></div>
   <form class="q" id="form" novalidate>
     <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-    <div><label for="kind">What’s the event?</label><select id="kind" name="kind"><option>Wedding</option><option>Engagement</option><option>Birthday</option><option>Anniversary</option><option>House-warming</option><option>Company event</option><option>Something else</option></select></div>
+    <div><label for="kind">What’s the event?</label><select id="kind" name="kind"><option>Wedding</option><option>Engagement</option><option>Birthday</option><option>Anniversary</option><option>House-warming</option><option>Corporate event</option><option>Something else</option></select></div>
     <div class="wide"><label for="date">Event date <span class="opt">(if you know it)</span></label><input id="date" name="date" type="date"></div>
     <fieldset class="wide"><legend>What do you need?</legend><div class="ticks"><label><input type="checkbox" name="need" id="p-ready" value="Ready design">Ready design</label><label><input type="checkbox" name="need" id="p-custom" value="Custom design">Custom design</label><label><input type="checkbox" name="need" id="p-print" value="Event stationery">Event stationery</label></div></fieldset>
     <div class="wide"><label for="msg">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="msg" name="msg"></textarea></div>
@@ -235,7 +235,7 @@ for (const e of [na, nb]) e.onkeydown = k => { if (k.key === 'Enter') e === na ?
 // a package link ticks itself in the enquiry form
 document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { ['ready', 'custom'].includes(a.dataset.pick) && ['ready', 'custom'].forEach(k => $('p-' + k).checked = false); $('p-' + a.dataset.pick).checked = true; }));
 $('share').onclick = async () => { const url = new URL($('full').getAttribute('href'), location.href).href, text = `${Y.a} & ${Y.b}: see how our invitation could look`; if (navigator.share) { try { await navigator.share({ title: `${Y.a} & ${Y.b}`, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } location.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url); };
-const kinds = { wedding: 'Wedding', birthday: 'Birthday', home: 'House-warming', company: 'Company event' };
+const kinds = { wedding: 'Wedding', birthday: 'Birthday', home: 'House-warming', company: 'Corporate event' };
 document.querySelectorAll('[name=occ]').forEach(e => e.onchange = () => { S && S.kind(e.value); $('kind').value = kinds[e.value]; });
 
 const form = $('form'), note = $('note');
