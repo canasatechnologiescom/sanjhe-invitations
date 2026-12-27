@@ -84,6 +84,11 @@ header{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:cent
 .show .s{grid-column:9/13;color:var(--quiet);display:grid;gap:22px;justify-items:start;align-self:end;padding-bottom:clamp(36px,5vw,84px)}
 .show figure{margin:0;overflow:hidden}.show img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover}
 .show figure:nth-of-type(1){grid-column:1/5}.show figure:nth-of-type(2){grid-column:5/9;margin-top:clamp(40px,8vw,140px)}.show figure:nth-of-type(3){grid-column:9/13;margin-top:clamp(14px,3vw,52px)}
+/* prices */
+.price{padding:var(--gap) var(--edge) 0}.price h2{margin-bottom:clamp(30px,4.6vw,80px)}
+.opt2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px clamp(24px,5vw,90px);align-items:center;border-top:1px solid var(--ink);padding:clamp(24px,3vw,48px) 0}
+.opt2 h3{font-size:clamp(28px,3vw,50px)}.opt2 div p{color:var(--quiet);max-width:29em;margin-top:10px}
+.also{border-top:1px solid var(--ink);padding-top:22px;color:var(--quiet)}.also a{color:var(--ink);margin-left:10px}
 /* how it works */
 .how{padding:var(--gap) var(--edge)}
 .how ol{list-style:none;padding:0;margin-top:clamp(44px,6vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4.4vw,80px);counter-reset:s}
@@ -118,7 +123,7 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
   .kind :checked+span{transform:translateX(.6em)}.kind span::before{left:-.62em;width:.32em;height:.32em;top:.42em}
 }
 @media (min-aspect-ratio:102/100) and (max-height:480px){#first .foot p{display:none}#first .foot{justify-content:flex-end}header .mark{width:112px}#first .talk{padding-top:46px}}
-@media (max-width:860px){.ask,.how ol{grid-template-columns:1fr}.show .t,.show .s{grid-column:1/-1}.show .t{padding-bottom:22px}
+@media (max-width:860px){.opt2{grid-template-columns:1fr;gap:16px}.opt2 a{justify-self:start}.ask,.how ol{grid-template-columns:1fr}.show .t,.show .s{grid-column:1/-1}.show .t{padding-bottom:22px}
   .show{display:grid}.how li{display:grid;grid-template-columns:clamp(70px,22vw,120px) 1fr}.how li::before{grid-row:1/3;margin:0}}
 @media (max-width:520px){form.q{grid-template-columns:1fr}header nav a:first-child{display:none}.show{column-gap:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -158,17 +163,23 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
 <section class="ch" id="stationery"><div class="talk">
   <h2>And the paper to match</h2>
   <p>Welcome signage, placards, hamper and luggage tags, key card holders, itineraries, welcome cards and thank-you cards<span>, all designed alongside your invitation</span>.</p>
-  <a class="button" href="#enquire">Ask about stationery</a>
+  <a class="button" data-wa href="https://wa.me/919654907678?text=Hello%20Sanjh%C3%A9%2C%20I%27d%20like%20a%20quote%20for%20event%20stationery.">Ask about stationery</a>
 </div></section>
 </div>
 
 <div class="rest">
 <section class="show" aria-labelledby="t-show">
   <h2 class="t" id="t-show">A finished invitation, start to end</h2>
-  <div class="s"><p id="showp"></p><a class="button" id="full" href="sample/">Open the wedding sample</a></div>
+  <div class="s"><p id="showp"></p><a class="button" id="full" href="sample/">Open the wedding sample</a><button class="plain" id="share" type="button" hidden>Send it to your family</button></div>
   <figure><img src="assets/work-0.webp" width="560" height="1120" loading="lazy" alt="A wine-red envelope with a wax seal, for Aanya and Kabir"></figure>
   <figure><img src="assets/work-1.webp" width="560" height="1120" loading="lazy" alt="The Vivaah page: a mandap of hanging flowers under a large tree"></figure>
   <figure><img src="assets/work-2.webp" width="560" height="1120" loading="lazy" alt="The reception page: a candlelit ballroom"></figure>
+</section>
+<section class="price" id="ways" aria-labelledby="t-price">
+  <h2 id="t-price">Two ways to have one made</h2>
+  <div class="opt2"><div><h3>Ready design</h3><p>A finished design of ours, set with your names, functions, dates and venues.</p></div><a class="plain" href="#enquire" data-pick="ready">Order a ready design</a></div>
+  <div class="opt2"><div><h3>Custom design</h3><p>Drawn from scratch for your celebration, around your venue, your colours and your story.</p></div><a class="plain" href="#enquire" data-pick="custom">Start a custom design</a></div>
+  <p class="also">Printed stationery is priced to what you need. <a class="plain" data-wa href="https://wa.me/919654907678?text=Hello%20Sanjh%C3%A9%2C%20I%27d%20like%20a%20quote%20for%20event%20stationery.">Ask for a quote on WhatsApp</a></p>
 </section>
 <section class="how" aria-labelledby="t-how"><h2 id="t-how">From your details to their phones</h2><ol>
   <li><h3>Tell us about the day</h3><p>Send the names, functions, dates and venues, and the colours or photos you have in mind.</p></li>
@@ -180,7 +191,7 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
     <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
     <div><label for="kind">What’s the event?</label><select id="kind" name="kind"><option>Wedding</option><option>Engagement</option><option>Birthday</option><option>Anniversary</option><option>House-warming</option><option>Company event</option><option>Something else</option></select></div>
     <div class="wide"><label for="date">Event date <span class="opt">(if you know it)</span></label><input id="date" name="date" type="date"></div>
-    <fieldset class="wide"><legend>What do you need?</legend><div class="ticks"><label><input type="checkbox" name="need" value="Invitation link" checked>Invitation link</label><label><input type="checkbox" name="need" value="Event stationery">Event stationery</label></div></fieldset>
+    <fieldset class="wide"><legend>What do you need?</legend><div class="ticks"><label><input type="checkbox" name="need" id="p-ready" value="Ready design">Ready design</label><label><input type="checkbox" name="need" id="p-custom" value="Custom design">Custom design</label><label><input type="checkbox" name="need" id="p-print" value="Event stationery">Event stationery</label></div></fieldset>
     <div class="wide"><label for="msg">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="msg" name="msg"></textarea></div>
     <div class="wide"><button class="button" type="submit">Continue on WhatsApp</button></div>
     <p id="note" role="status"></p>
@@ -194,7 +205,7 @@ footer .mark{width:100%;color:#f2f9fe;--acc:var(--coral)}footer p{border-top:1px
 <script src="assets/scene.js?v=65f060bf"></script>
 <script>
 // Sanjhé's WhatsApp number: country code then number, digits only, e.g. 91XXXXXXXXXX
-const WHATSAPP = '';
+const WHATSAPP = '919654907678';
 {
 const $ = i => document.getElementById(i), Y = YOU.day, J = $('journey'), sky = $('sky'), chs = [...document.querySelectorAll('.ch')];
 let S = null, was = '';
@@ -215,12 +226,15 @@ addEventListener('scroll', read, { passive: true }); addEventListener('resize', 
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const c = document.querySelector(a.getAttribute('href')); if (c && c.classList.contains('ch')) { e.preventDefault(); scrollTo({ top: c.getBoundingClientRect().top + scrollY + innerHeight * .12, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } }));
 
 const na = $('na'), nb = $('nb'), nd = $('nd'); na.placeholder = Y.a; nb.placeholder = Y.b; nd.value = Y.iso; let later;
-const show = () => { $('full').href = 'sample/' + (Y.own ? YOU.link() : ''); $('full').textContent = Y.own ? 'Open it with your names' : 'Open the wedding sample'; $('showp').textContent = 'Break the seal, walk through five celebrations and add them to your calendar. ' + (Y.own ? `We’ve put ${Y.a} & ${Y.b} on it.` : 'The couple is made up.'); clearTimeout(later); later = setTimeout(() => S && S.repaint(), 60); };
+const show = () => { $('full').href = 'sample/' + (Y.own ? YOU.link() : ''); $('share').hidden = !Y.own; document.querySelectorAll('[data-wa]').forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hello Sanjhé, I'd like a quote for event stationery.` + (Y.own ? `\nCouple: ${Y.a} & ${Y.b}\nDate: ${YOU.long(2)} ${YOU.part(2).yr}` : ''))); $('full').textContent = Y.own ? 'Open it with your names' : 'Open the wedding sample'; $('showp').textContent = 'Break the seal, walk through five celebrations and add them to your calendar. ' + (Y.own ? `We’ve put ${Y.a} & ${Y.b} on it.` : 'The couple is made up.'); clearTimeout(later); later = setTimeout(() => S && S.repaint(), 60); };
 const cx = document.createElement('canvas').getContext('2d'), fit = () => [na, nb].forEach(e => { const c = getComputedStyle(e); cx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; e.style.width = Math.max(1.6 * parseFloat(c.fontSize), cx.measureText(e.value || e.placeholder).width * 1.0 + parseFloat(c.fontSize) * .22) + 'px'; });
 addEventListener('resize', fit); document.fonts && document.fonts.ready.then(() => { fit(); S && S.fit(); }); fit();
 const edit = () => { fit(); S && S.fit(); Y.a = YOU.tidy(na.value) || 'Aanya'; Y.b = YOU.tidy(nb.value) || 'Kabir'; if (YOU.good(nd.value)) Y.iso = nd.value; Y.own = !!(na.value.trim() || nb.value.trim()); show(); };
 na.oninput = nb.oninput = edit; setTimeout(() => show()); nd.onchange = () => { edit(); if (YOU.good(nd.value)) $('date').value = nd.value; };
 for (const e of [na, nb]) e.onkeydown = k => { if (k.key === 'Enter') e === na ? nb.focus({ preventScroll: true }) : e.blur(); };
+// a package link ticks itself in the enquiry form
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { ['ready', 'custom'].includes(a.dataset.pick) && ['ready', 'custom'].forEach(k => $('p-' + k).checked = false); $('p-' + a.dataset.pick).checked = true; }));
+$('share').onclick = async () => { const url = new URL($('full').getAttribute('href'), location.href).href, text = `${Y.a} & ${Y.b}: see how our invitation could look`; if (navigator.share) { try { await navigator.share({ title: `${Y.a} & ${Y.b}`, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } location.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url); };
 const kinds = { wedding: 'Wedding', birthday: 'Birthday', home: 'House-warming', company: 'Company event' };
 document.querySelectorAll('[name=occ]').forEach(e => e.onchange = () => { S && S.kind(e.value); $('kind').value = kinds[e.value]; });
 
