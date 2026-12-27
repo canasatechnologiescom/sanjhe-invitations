@@ -40,6 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script>document.documentElement.classList.add('js')</script>
 <style>#tune{display:none!important}
 #ours{position:fixed;right:12px;bottom:12px;z-index:28;padding:12px 18px;min-height:44px;border-radius:22px;background:#2e2630;color:#f7f4fc;font:500 15px/20px Caslon,Georgia,serif;text-decoration:none;transition:opacity .5s,visibility .5s}
+.own{font:400 clamp(34px,5.4svh,58px)/1.05 var(--script);color:#560c18;max-width:100%;overflow-wrap:anywhere}
 .shut #ours{opacity:0;visibility:hidden}</style>
 </head>
 <body>
@@ -55,7 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes turn{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.dk img{animation:none}}
 .b{fill:currentColor;transform-origin:50% 100%;transform-box:fill-box}
 </style>
-<button id="tune" aria-label="Play or pause music: Caribbean Blue, violin cover"><span class="tt" aria-hidden="true"><b>Caribbean Blue</b><i>Violin Cover</i></span><span class="dk" aria-hidden="true"><img src="img/record.webp" alt=""><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fbf0dc" stroke="#560c18" stroke-width="1.6"/><path d="M15.500 12.500v15l12.500-7.500z" fill="#560c18"/></svg></span></button>
+<button id="tune" aria-label="Play or pause music: Caribbean Blue, violin cover"><span class="tt" aria-hidden="true"><b>Caribbean Blue</b><i>Violin Cover</i></span><span class="dk" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fbf0dc" stroke="#560c18" stroke-width="1.6"/><path d="M15.500 12.500v15l12.500-7.500z" fill="#560c18"/></svg></span></button>
 
 
 <a id="ours" href="../#enquire">Ask for one like this</a>
@@ -165,13 +166,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </div></div>
 </main>
 <audio id="au" loop preload="none"></audio>
+<script src="../assets/names.js"></script>
+<script>
+if(YOU.day.own){ // this copy was opened with a visitor's own names
+  const{a,b}=YOU.day,pair=a+' & '+b,swap={'Aanya':a,'Kabir':b,'Aanya & Kabir':pair,'Saturday, 11 December':YOU.long(1),'Sunday, 12 December':YOU.long(2)};
+  document.title=pair+': a sample invitation by Sanjhé';
+  const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();){const t=n.data.trim();if(Object.hasOwn(swap,t))n.data=swap[t]}
+  document.querySelectorAll('.nm p').forEach(e=>e.remove());
+  document.querySelectorAll('.dt').forEach(e=>{const q=YOU.part(e.querySelector('b').textContent==='11'?1:2);e.querySelector('.mo').textContent=q.mo;e.querySelector('.dy').textContent=q.wd;e.querySelector('b').textContent=q.d;e.querySelector('.yr').textContent=q.yr});
+  document.getElementById('s-keep').setAttribute('aria-label','You are invited to the wedding of '+a+' and '+b+', '+YOU.span());
+  const lg=document.querySelector('.bye .lg'),d=document.createElement('p');d.className='own';d.textContent=pair;lg.replaceWith(d);
+  const cal=document.getElementById('cal');fetch('aanya-kabir.ics').then(x=>x.text()).then(t=>{t=t.replaceAll('20271211',YOU.stamp(1)).replaceAll('20271212',YOU.stamp(2)).replaceAll('Aanya',a.replace(/[,;\\]/g,'')).replaceAll('Kabir',b.replace(/[,;\\]/g,''));cal.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));cal.download='invitation.ics'}).catch(()=>{});
+}
+</script>
 <script src="lib/three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),B=document.body,au=$('au'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,main=document.querySelector('main');
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
 // ---- countdown to the varmala, India time ----
-const goal=Date.parse('2027-12-12T14:00:00+05:30');
+const goal=Date.parse(YOU.day.iso+'T14:00:00+05:30');
 const tick=()=>{const s=Math.max(0,Math.floor((goal-Date.now())/1000));if(!s)$('ch').innerHTML='<small>Happily</small>ever after';
   $('cd').textContent=Math.floor(s/86400);$('chh').textContent=String(Math.floor(s/3600)%24).padStart(2,0);$('cm').textContent=String(Math.floor(s/60)%60).padStart(2,0);$('cs').textContent=String(s%60).padStart(2,0)};
 tick();setInterval(tick,1000);
@@ -388,9 +402,12 @@ let ENV=null;const mkEnv=()=>{
   {const f=new T3.Mesh(new T3.PlaneGeometry(1000,30),new T3.MeshLambertMaterial({color:0x5c0f1b}));f.position.set(0,2,.6);f.receiveShadow=true;all.add(f)} // the fold
   // keepsakes that rise out of the pocket; the pocket's bottom edge hides what is still inside
   const clip=[new T3.Plane(new T3.Vector3(0,1,0),570)];
-  const item=(u,z,from,at,tw,n=4)=>{const map=tx(u),g=plane(0,0,1200,1400),G=new T3.Group;for(let i=0;i<n;i++){const m=new T3.Mesh(g,edge(map,0xcbb48c,{alphaTest:.8,clippingPlanes:clip}));m.position.z=-n*1.1+i*1.1;G.add(m)}
+  const item=(u,z,from,at,tw,n=4)=>{const map=u.isTexture?u:tx(u),g=plane(0,0,1200,1400),G=new T3.Group;for(let i=0;i<n;i++){const m=new T3.Mesh(g,edge(map,0xcbb48c,{alphaTest:.8,clippingPlanes:clip}));m.position.z=-n*1.1+i*1.1;G.add(m)}
     const f=new T3.Mesh(g,new T3.MeshBasicMaterial({map,transparent:true,depthWrite:false,clippingPlanes:clip}));f.renderOrder=z;G.add(f);G.position.z=z;G.visible=false;all.add(G);return{G,from,at,tw,z}};
-  const items=[item('img/p-card.webp',8,1000,0,-.05),item('img/p-frame.webp',11,880,.35,.10),item('img/p-heart.webp',16,520,.75,-.04),item('img/p-peony.webp',14,620,.95,.08)];
+  // the card is drawn with the couple's names on it
+  const cardMap=()=>{const c=document.createElement('canvas');c.width=1200;c.height=1400;const t=new T3.CanvasTexture(c),x=c.getContext('2d');t.encoding=T3.sRGBEncoding;t.anisotropy=8;let im=null;
+    const go=()=>{if(im){YOU.write(x,im);t.needsUpdate=true}};window.CARD=go;new T3.ImageLoader(man).load('img/p-card-blank.webp',i=>{im=i;go();if(document.fonts)Promise.all([document.fonts.load('80px Imperial'),document.fonts.load('600 19px Caslon'),document.fonts.load('italic 28px Caslon')]).then(go).catch(()=>{})});return t};
+  const items=[item(cardMap(),8,1000,0,-.05),item('img/p-frame.webp',11,880,.35,.10),item('img/p-heart.webp',16,520,.75,-.04),item('img/p-peony.webp',14,620,.95,.08)];
   const spray=new T3.Mesh(new T3.PlaneGeometry(516,788),new T3.MeshBasicMaterial({map:tx('img/bouquet.webp'),transparent:true,depthWrite:false,opacity:0}));spray.position.set(390,-300,34);spray.renderOrder=40;all.add(spray);
   // the flap: a grid that bends along its length, built as shells so the paper has a cut edge
   const FW=1080,FL=520,NX=30,NS=56,TH=6,SH=6,shells=[],fo=tx('env/flap-out.webp'),fi=tx('env/flap-in.webp'),fc=tx('env/flap-core.webp');
