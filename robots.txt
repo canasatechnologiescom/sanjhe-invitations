@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://invitations.sanjhe.com/sitemap.xml
