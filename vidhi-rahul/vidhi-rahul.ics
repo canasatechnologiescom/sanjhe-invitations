@@ -9,27 +9,28 @@ UID:vidhi-rahul-1@sanjhe.com
 DTSTAMP:20261226T100000Z
 DTSTART:20270130T083000Z
 SUMMARY:Vidhi & Rahul: Welcome Luncheon
-LOCATION:Venue to be announced
+LOCATION:Wyndham Garden Jim Corbett\, Chhoi\, Uttarakhand
 END:VEVENT
 BEGIN:VEVENT
 UID:vidhi-rahul-2@sanjhe.com
 DTSTAMP:20261226T100000Z
 DTSTART:20270130T153000Z
 SUMMARY:Vidhi & Rahul: Engagement: Written in the Stars
-LOCATION:Ballroom
+LOCATION:Ballroom\, Wyndham Garden Jim Corbett\, Chhoi\, Uttarakhand
 END:VEVENT
 BEGIN:VEVENT
 UID:vidhi-rahul-3@sanjhe.com
 DTSTAMP:20261226T100000Z
 DTSTART:20270131T023000Z
 SUMMARY:Vidhi & Rahul: Haldi: A Marigold Morning
-LOCATION:Poolside
+LOCATION:Poolside\, Wyndham Garden Jim Corbett\, Chhoi\, Uttarakhand
 END:VEVENT
 BEGIN:VEVENT
 UID:vidhi-rahul-4@sanjhe.com
 DTSTAMP:20261226T100000Z
 DTSTART:20270131T083000Z
 SUMMARY:Vidhi & Rahul: Vivaah
+LOCATION:Wyndham Garden Jim Corbett\, Chhoi\, Uttarakhand
 DESCRIPTION:Varmala 2 pm\, Phere 4 pm\, Vidai 6 pm
 END:VEVENT
 BEGIN:VEVENT
@@ -37,6 +38,6 @@ UID:vidhi-rahul-5@sanjhe.com
 DTSTAMP:20261226T100000Z
 DTSTART:20270131T153000Z
 SUMMARY:Vidhi & Rahul: Wedding Reception: The Bollywood Ball
-LOCATION:Ballroom
+LOCATION:Ballroom\, Wyndham Garden Jim Corbett\, Chhoi\, Uttarakhand
 END:VEVENT
 END:VCALENDAR
