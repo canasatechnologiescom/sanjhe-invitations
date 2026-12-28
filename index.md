@@ -6,12 +6,14 @@
 - Custom designs: an invitation drawn from scratch around the customer’s venue, colours and story.
 - Event stationery: welcome signage, placards, hamper tags, luggage tags, key card holders, itinerary cards, welcome cards, thank-you cards. Quoted to each order.
 - How to order: message +91 96549 07678 on WhatsApp (https://wa.me/919654907678) with the event and date. Prices are given on enquiry.
-- Before sending, the customer checks a private preview. Three rounds of changes are included with an invitation.
+- Before sending, the customer checks a private preview. Two rounds of changes are included with an invitation; further changes are quoted.
+- Timing: a ready design is previewed the same day, once all details are received. A custom design's first draft usually takes 3 to 4 working days.
+- Payment: ready designs are paid in full once the customer is happy with the preview. Custom designs are 40% upfront (non-refundable) and 60% before the final link is shared.
 
 ## How it works
 
 1. Tell us about the day: names, functions, dates, venues, colours and photos.
-2. See it before anyone else: we design it and share a private preview. Three rounds of changes are included.
+2. See it before anyone else: we design it and share a private preview. Two rounds of changes are included.
 3. Send one link: on WhatsApp, by message or by email.
 
 ## Wedding invitations
@@ -36,7 +38,15 @@ Yes. You get a private preview first, so you can check every name and time.
 
 ### How many changes can we ask for?
 
-Three rounds of changes are included. Send everything you’d like changed together, and we’ll update your preview.
+Two rounds of changes are included. Send everything you’d like changed together, and we’ll update your preview. Further changes are quoted by the work involved.
+
+### How soon will we see it?
+
+For a ready design, we share a preview the same day, once we have all your details. For a custom design, the first draft usually takes 3 to 4 working days.
+
+### When do we pay?
+
+For a ready design, you pay in full once you’re happy with the preview. For a custom design, you pay 40% upfront, and the remaining 60% before we share the final link. Read our terms.
 
 ### What do you need from us?
 
