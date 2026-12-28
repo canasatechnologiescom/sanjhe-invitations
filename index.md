@@ -6,12 +6,12 @@
 - Custom designs: an invitation drawn from scratch around the customer’s venue, colours and story.
 - Event stationery: welcome signage, placards, hamper tags, luggage tags, key card holders, itinerary cards, welcome cards, thank-you cards. Quoted to each order.
 - How to order: message +91 96549 07678 on WhatsApp (https://wa.me/919654907678) with the event and date. Prices are given on enquiry.
-- Before sending, the customer checks a private preview.
+- Before sending, the customer checks a private preview. Three rounds of changes are included with an invitation.
 
 ## How it works
 
 1. Tell us about the day: names, functions, dates, venues, colours and photos.
-2. See it before anyone else: we design it and share a private preview.
+2. See it before anyone else: we design it and share a private preview. Three rounds of changes are included.
 3. Send one link: on WhatsApp, by message or by email.
 
 ## Wedding invitations
@@ -33,6 +33,10 @@ Yes. Haldi, engagement, wedding and reception can each have their own scene, dat
 ### Can we check it before anyone else sees it?
 
 Yes. You get a private preview first, so you can check every name and time.
+
+### How many changes can we ask for?
+
+Three rounds of changes are included. Send everything you’d like changed together, and we’ll update your preview.
 
 ### What do you need from us?
 
